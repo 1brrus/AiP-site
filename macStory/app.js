@@ -6,6 +6,7 @@ var logger = require("morgan");
 var mongoose = require("mongoose");
 mongoose.connect("mongodb://localhost/appleStory");
 var session = require("express-session");
+var MongoStore = require('connect-mongo').default || require('connect-mongo');
 
 var indexRouter = require("./routes/index");
 var usersRouter = require("./routes/users");
@@ -31,6 +32,7 @@ app.use(
         proxy: true,
         resave: true,
         saveUninitialized: true,
+        store: MongoStore.create({mongoUrl: 'mongodb://localhost/appleStory'})
     }),
 );
 
